@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim 🥺</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+#box {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 90%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+#text {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    font-size: 20px;
+}
+
+#no {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+
+.eyes {
+    font-size: 24px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<audio id="music" loop>
+  <source src="birden_geldin_aklima.mp3" type="audio/mpeg">
+</audio>
+
+<div id="box">
+    <div id="text">
+        Koca kafalı bir öküz olarak senden özür diliyorum 🐂🥺<br>
+        Beni affeder misin?<br>
+        Affetmezsen yanımdaki kedicik çok üzülür 😿
+    </div>
+
+    <button id="yes" onclick="yesClick()">💖 Evet</button>
+    <button id="no" onclick="noClick()">Hayır</button>
+    <div class="eyes">😢😢</div>
+</div>
+
+<script>
+let step = 0;
+let yesSize = 20;
+let musicStarted = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        document.getElementById("music").play();
+        musicStarted = true;
+    }
+}
+
+function moveNo() {
+    const no = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+function growYes() {
+    yesSize += 10;
+    document.getElementById("yes").style.fontSize = yesSize + "px";
+    document.getElementById("yes").style.padding = (yesSize / 2) + "px";
+}
+
+function noClick() {
+    step++;
+    growYes();
+    moveNo();
+
+    const text = document.getElementById("text");
+
+    if (step === 1) {
+        text.innerHTML = "Emin misin? Bak kedicik ağlıyor 😿";
+    } else if (step === 2) {
+        text.innerHTML = "Son kararın mı? Kedicik küsüp gidiyor 😾";
+    } else if (step === 3) {
+        text.innerHTML = "Eyvah 😲 kedicik uçurumdan düşecek!<br>Beni affedip onu kurtarmak ister misin?";
+    } else if (step === 4) {
+        document.getElementById("yes").innerHTML = "KESİNLİKLE";
+        text.innerHTML = "Bak kedicik de öküz de uçurumdan düşüyor 😱<br>İkisini de kurtarmalısın!";
+    } else {
+        document.getElementById("yes").innerHTML = "💖 Size bir can daha veriyorum";
+        document.getElementById("no").style.display = "none";
+        document.getElementById("yes").style.fontSize = "40px";
+        text.innerHTML = "Bak ikimiz de düştük 💀<br>Bize bir can daha vermek ister misin?";
+    }
+}
+
+function yesClick() {
+    document.getElementById("box").innerHTML = `
+        <h1>💖💖💖</h1>
+        <p>Seni bir daha üzmeyeceğime<br>
+        daha güçlü biri olacağıma söz veriyorum 🥺🌹</p>
+        <p>İyi ki varsın 💖</p>
+    `;
+}
+</script>
+
+</body>
+</html>
